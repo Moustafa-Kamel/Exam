@@ -1,0 +1,608 @@
+/* ==========================================================================
+   EliteHomes — RESPONSIVE CSS
+   ========================================================================== */
+
+/* ==========================================================================
+   NAVBAR TOGGLER STYLES (Mobile/Tablet)
+   ========================================================================== */
+
+/* Hide toggler by default on desktop */
+#mobile-menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    z-index: 100;
+}
+#mobile-menu-button:hover { background-color: var(--color-gray-100); }
+
+/* Icon states */
+#mobile-menu-button #menu-icon  { display: block; font-size: 22px; color: var(--color-slate-800); }
+#mobile-menu-button #close-icon { display: none;  font-size: 20px; color: var(--color-slate-800); }
+#mobile-menu-button.is-open #menu-icon  { display: none; }
+#mobile-menu-button.is-open #close-icon { display: block; }
+
+/* Mobile nav overlay */
+#mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 40;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+#mobile-nav-overlay.active {
+    display: block;
+    opacity: 1;
+}
+@media (max-width: 1024px) {
+    #mobile-menu-button #close-icon { display: none; }
+    #mobile-menu-button.is-open #menu-icon  { display: none; }
+    #mobile-menu-button.is-open #close-icon { display: block; }
+}
+#mobile-menu-button #menu-icon  { display: block; }
+#mobile-menu-button #close-icon { display: none; }
+#mobile-menu-button.is-open #menu-icon  { display: none !important; }
+#mobile-menu-button.is-open #close-icon { display: block !important; }
+/* ==========================================================================
+   1024px — TABLET
+   ========================================================================== */
+@media (max-width: 1024px) {
+
+    /* ---------- NAVBAR ---------- */
+    #mobile-menu-button { display: flex; align-items: center; justify-content: center; }
+
+    header .navbar { display: none !important; }
+
+    /* Mobile Nav Drawer */
+    #mobile-nav {
+        position: fixed;
+        top: 80px; left: 0;
+        width: 280px;
+        height: calc(100vh - 80px);
+        background: white;
+        z-index: 45;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+        box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+        padding: 1.5rem 1rem;
+    }
+    #mobile-nav.open { transform: translateX(0); }
+
+    #mobile-nav ul {
+        list-style: none;
+        padding: 0; margin: 0;
+        display: flex; flex-direction: column; gap: 4px;
+    }
+    #mobile-nav ul li a,
+    #mobile-nav ul li button {
+        display: flex; align-items: center; justify-content: space-between;
+        width: 100%; padding: 12px 16px;
+        color: var(--color-gray-700); font-weight: 600; font-size: 15px;
+        text-decoration: none; border: none; background: transparent;
+        border-radius: 10px; cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+    #mobile-nav ul li a:hover,
+    #mobile-nav ul li button:hover { background: var(--color-violet-50); color: var(--color-violet-600); }
+    #mobile-nav ul li a.active      { background: var(--color-violet-50); color: var(--color-violet-600); }
+
+    /* Properties submenu in mobile */
+    #mobile-properties-toggle i { transition: transform 0.25s; }
+    #mobile-properties-toggle.open i { transform: rotate(180deg); }
+
+    #mobile-submenu {
+        display: none;
+        padding: 8px 0 8px 16px;
+        flex-direction: column; gap: 2px;
+    }
+    #mobile-submenu.open { display: flex; }
+
+    #mobile-submenu a {
+        font-size: 14px; font-weight: 500;
+        color: var(--color-gray-600); padding: 10px 12px;
+        border-radius: 8px; text-decoration: none;
+        display: flex; align-items: center; gap: 10px;
+        transition: background 0.2s, color 0.2s;
+    }
+    #mobile-submenu a:hover { background: var(--color-violet-50); color: var(--color-violet-600); }
+    #mobile-submenu a i { width: 18px; color: var(--color-gray-400); font-size: 13px; }
+
+    /* ---------- GLOBAL SPACING ---------- */
+    .py-80  { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .py-96  { padding-top: 4rem;   padding-bottom: 4rem; }
+    .mb-64  { margin-bottom: 2.5rem; }
+    .p-32   { padding: 1.5rem; }
+    .me-32  { margin-right: 16px; }
+
+    /* ---------- HERO ---------- */
+    .hero-section h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero-section .mx-auto > p { font-size: 16px; margin-bottom: 2rem; }
+
+    .form-hero { padding: 1.25rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr ; gap: .75rem; margin-bottom: .75rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1rem; }
+
+    .box-hero     { font-size: 1.5rem; }
+    .box-hero-two { font-size: 13px; }
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(4, 1fr); gap: 1rem;  margin-bottom: 32px;}
+
+    /* ---------- SECTION HEADINGS ---------- */
+    .text-gradient { font-size: 2.25rem; }
+    .main-p        { font-size: 16px; }
+    .fs-48         { font-size: 2.25rem; }
+
+    /* ---------- FEATURED PROPERTIES ---------- */
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+    /* ---------- SERVICES ---------- */
+    .tab-button { padding: .75rem 1rem; font-size: 14px; gap: .35rem; }
+    .left-sec-three p  { font-size: 15px; }
+    .info-navs h4      { font-size: 17px; }
+    .mob-services     {display: flex !important; flex-direction: column  !important; }
+    .mob-services .right-sec-three {width: 100% !important;}    
+    .right-sec-three img { height: 20rem; }
+    .grid-col-repeat-2 { grid-template-columns: 1fr; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .carousal-item { padding: 1.5rem; min-height: auto; }
+    .carousal-card blockquote { font-size: 16px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: 1.25rem 1.5rem; font-size: 1rem; }
+
+    /* ---------- CONTACT ---------- */
+    .grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .grid-col-3 { grid-template-columns: 1fr; }
+
+    /* contact cards - 2 per row */
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); }
+
+    /* Left contact + form stacked */
+    .grid-col-1 { grid-column: span 1; }
+    .grid-col-2 { grid-column: span 1; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+
+    /* Form grid inside contact */
+    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
+
+    .form-right { padding: 1.5rem; }
+    .right-contact { padding: 0; }
+
+    /* ---------- FOOTER ---------- */
+    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: 1rem; text-align: center; }
+}
+@media (max-width: 991.98px) {
+    header .navbar {
+        display: none !important;
+    }
+    
+}
+/* ==========================================================================
+   768px and below — SMALL TABLET / LARGE MOBILE
+   ========================================================================== */
+@media (max-width: 767px) {
+
+    /* ---------- GLOBAL ---------- */
+    .py-80  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .py-96  { padding-top: 3rem;   padding-bottom: 3rem; }
+    .mb-64  { margin-bottom: 2rem; }
+    .p-32   { padding: 1.25rem; }
+
+    /* ---------- HERO ---------- */
+    .hero-section { padding-top: 80px; }
+    .hero-section h1 { font-size: 2rem; margin-bottom: .75rem; }
+    .hero-section .mx-auto > p { font-size: 15px; margin-bottom: 1.5rem; }
+
+    .form-hero { padding: 1rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .6rem; margin-bottom: .6rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .75rem; }
+    .btn-gradient-primary { padding: .85rem 1.5rem; font-size: 1rem; }
+
+    .box-hero     { font-size: 1.25rem; }
+    .box-hero-two { font-size: 12px; }
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+
+    /* ---------- HEADINGS ---------- */
+    .text-gradient { font-size: 1.75rem; }
+    .fs-48         { font-size: 1.75rem; }
+    .main-p        { font-size: 14px; }
+    h2             { font-size: 1.75rem; }
+
+    /* ---------- FEATURED ---------- */
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .property-card-img { height: 13rem; }
+    .contact-card .fw-bold { font-size: 22px; }
+
+    /* ---------- SERVICES TABS ---------- */
+    .tab-button { padding: .6rem .75rem; font-size: 13px; }
+    .left-sec-three h3 { font-size: 1.4rem; }
+    .right-sec-three img { height: 16rem; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .carousal-card blockquote { font-size: 15px; }
+    .image-info img { width: 3rem; height: 3rem; }
+    .image-info div h4 { font-size: 15px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: 1rem 1.25rem; font-size: .95rem; }
+    .accordion-body { padding: 1rem 1.25rem; }
+
+    /* ---------- CONTACT ---------- */
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
+    .form-right { padding: 1.25rem; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+}
+
+/* ==========================================================================
+   480px and below — MOBILE
+   ========================================================================== */
+@media (max-width: 480px) {
+
+    /* ---------- GLOBAL ---------- */
+    .container { padding-inline: 1rem; }
+    .py-80  { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-96  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .mb-64  { margin-bottom: 1.5rem; }
+    .p-32   { padding: 1rem; }
+    .mb-32  { margin-bottom: 1.25rem; }
+    .mt-32  { margin-top: 1.25rem; }
+
+    /* ---------- HEADER ---------- */
+    .logo span { font-size: 20px; }
+
+    /* ---------- HERO ---------- */
+    .hero-section { padding-top: 80px; }
+    .hero-section .mx-auto { padding-inline: 0; }
+    .hero-section h1 { font-size: 3rem; line-height: 1.3; margin-bottom: .75rem; margin-top: 48px;}
+    .hero-section .mx-auto > p { font-size: 14px; margin-bottom: 1.25rem; }
+
+    .form-hero { padding: .875rem; border-radius: .75rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .5rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .form-hero label { font-size: 12px; }
+    .form-control-custom, .select { padding: .6rem .85rem; font-size: 13px; }
+    .btn-gradient-primary { padding: .75rem 1.25rem; font-size: .95rem; gap: .4rem; }
+
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .box-hero     { font-size: 1.125rem; }
+    .box-hero-two { font-size: 11px; }
+
+    /* ---------- HEADINGS ---------- */
+    .text-gradient { font-size: 1.5rem; }
+    .fs-48         { font-size: 1.5rem; }
+    .fs-4xl        { font-size: 1.35rem; }
+    .fs-3xl        { font-size: 1.2rem; }
+    .main-p        { font-size: 13px; }
+    h2             { font-size: 1.5rem; }
+    .main-heading span { font-size: 10px; padding: 6px 14px; }
+    .main-heading span::before,
+    .main-heading span::after { width: 30px; }
+
+    /* ---------- FEATURED ---------- */
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .property-card-img { height: 12rem; }
+    .contact-card { padding: 1rem; }
+    .contact-card .fw-bold { font-size: 20px; }
+    .bullet-inner { font-size: 13px; }
+    .footer-img img { width: 28px; height: 28px; }
+
+    /* ---------- SERVICES ---------- */
+    nav .nav.nav-tabs { gap: 4px; }
+    .tab-button { padding: .5rem .6rem; font-size: 12px; gap: .25rem; }
+    .tab-button i { font-size: 12px; }
+    .left-sec-three h3 { font-size: 1.3rem; }
+    .left-sec-three p  { font-size: 14px; margin-bottom: 1.25rem; }
+    .icon-navs { width: 40px; height: 40px; min-width: 40px; font-size: .95rem; }
+    .info-navs h4 { font-size: 15px; }
+    .info-navs p  { font-size: 13px; }
+    .right-sec-three img { height: 13rem; }
+    .left-24, .right-24 { font-size: 13px; padding: .75rem 1rem; }
+    .left-24 { left: -0.5rem; bottom: -0.5rem; }
+    .right-24 { right: -0.5rem; bottom: -0.5rem; }
+    .btn-solid { padding: .75rem 1.25rem; font-size: .9rem; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .carousal-item {width: 100%; padding: 1.25rem;min-height: 350px;}
+    .carousal-card blockquote { font-size: 14px; line-height: 1.55; }
+    .stars i { font-size: 15px; }
+    .image-info img { width: 2.5rem; height: 2.5rem; }
+    .image-info div h4 { font-size: 14px; }
+    .image-info div p  { font-size: 12px; }
+    .btn-circle-glass { width: 2.25rem; height: 2.25rem; font-size: 13px; display: none;}
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: .875rem 1rem; font-size: .9rem; }
+    .accordion-body { padding: .875rem 1rem; font-size: 14px; }
+    .faq-item { margin-bottom: .75rem !important; }
+
+    /* ---------- CONTACT ---------- */
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: 1fr; gap: .75rem; }
+
+    .contact-us-card { padding: 1rem; }
+    .icon-contact { width: 3rem; height: 3rem; }
+    .icon-contact i { font-size: 1rem !important; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+    .grid-col-repeat-5 { grid-template-columns: repeat(5, 1fr); }
+
+    /* Contact info + form stacked */
+    .grid-col-3 { grid-template-columns: 1fr; }
+    .grid-col-1, .grid-col-2 { grid-column: span 1; }
+
+    /* Form inside contact */
+    .grid-col-repeat-2 { grid-template-columns: 1fr; }
+    .form-right { padding: 1rem; border-radius: .75rem; }
+    .right-contact { padding: 0; }
+    .right-contact h3 { font-size: 1.2rem; }
+    .form-control { padding: .65rem .85rem; font-size: 13px; }
+    form textarea { padding: .65rem .85rem; font-size: 13px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: .75rem; }
+    footer .fs-4 { font-size: 1.1rem !important; }
+    footer .social-icon { width: 2.25rem; height: 2.25rem; }
+    .border-top-color { padding-top: .75rem; }
+    footer .fs-14 { font-size: 12px; }
+}
+
+
+/* .mobile-menu-label {
+    display: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--color-slate-800);
+    transition: background-color 0.2s;
+}
+.mobile-menu-label:hover { background-color: var(--color-gray-100); } */
+
+/* إخفاء الـ X افتراضيًا */
+/* .mobile-menu-label .close-icon { display: none; }
+.mobile-menu-label .menu-icon  { display: block; } */
+
+/* لما يتعمل check: ظهر الـ X واخفي الـ bars */
+
+/* 
+@media (max-width: 1024px) {
+    .mobile-menu-label { display: flex; }
+    header .navbar     { display: none !important; }
+} */
+
+/* ==========================================================================
+   MOBILE NAVBAR (Clean & Fixed)
+   ========================================================================== */
+
+/* 1. Hide Desktop Nav & Show Toggler on Mobile */
+@media (max-width: 991.98px) {
+    header .navbar {
+        display: none !important;
+    }
+    
+    .mobile-menu-label {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        cursor: pointer;
+        z-index: 1000;
+        position: relative;
+    }
+}
+
+/* Hide Toggler & Mobile Nav on Desktop */
+@media (min-width: 992px) {
+    .mobile-menu-label {
+        display: none !important;
+    }
+    .mobile-nav {
+        display: none !important;
+    }
+}
+
+/* 2. Mobile Nav Drawer */
+.mobile-nav {
+    position: fixed;
+    top: 80px; /* يتناسب مع ارتفاع الـ Header الخاص بك */
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 80px);
+    background: white;
+    z-index: 998;
+    overflow-y: auto;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    
+    /* Hidden by default */
+    transform: translateY(-20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Show when checkbox is checked */
+#nav-toggle:checked ~ .mobile-nav {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 3. Toggle Icons (Bars <-> X) */
+.mobile-menu-label .menu-icon { display: block; }
+.mobile-menu-label .close-icon { display: none; }
+
+#nav-toggle:checked ~ .mobile-menu-label .menu-icon { display: none; }
+#nav-toggle:checked ~ .mobile-menu-label .close-icon { display: block; }
+
+/* 4. Mobile Menu List */
+.mobile-menu-list {
+    list-style: none;
+    padding: 1rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-menu-list > li > a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--color-gray-700);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.mobile-menu-list > li > a:hover,
+.mobile-menu-list > li > a.active {
+    background: var(--color-violet-50);
+    color: var(--color-violet-600);
+}
+
+/* 5. Mobile Dropdown (Properties) */
+.mobile-dropdown {
+    position: relative;
+}
+
+.mobile-dropdown input[type="checkbox"] {
+    display: none;
+}
+
+.mobile-dropdown-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-gray-700);
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.mobile-dropdown-btn:hover {
+    background: var(--color-violet-50);
+    color: var(--color-violet-600);
+}
+
+.mobile-dropdown-btn i {
+    transition: transform 0.3s;
+}
+
+/* Rotate icon when open */
+.mobile-dropdown input:checked ~ .mobile-dropdown-btn i {
+    transform: rotate(180deg);
+}
+
+/* 6. Dropdown Content (Mega Menu) */
+.mobile-mega-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    background: var(--color-gray-50);
+    border-radius: 12px;
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+}
+
+.mobile-dropdown input:checked ~ .mobile-mega-menu {
+    max-height: 1500px; /* Large enough to show all content */
+    padding: 1rem;
+}
+
+/* Dropdown Items */
+.mobile-mega-col {
+    margin-bottom: 1.5rem;
+}
+.mobile-mega-col:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-menu-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--color-violet-700);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mobile-mega-menu .featured-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background 0.2s;
+}
+.mobile-mega-menu .featured-item:hover {
+    background: white;
+}
+.mobile-mega-menu .featured-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.mobile-mega-menu .featured-item h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-gray-900);
+}
+.mobile-mega-menu .featured-item p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-gray-500);
+}
+
+.mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-gray-600);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+.mobile-link:hover {
+    background: white;
+    color: var(--color-violet-600);
+}
+.mobile-link i {
+    width: 18px;
+    color: var(--color-gray-400);
+}
+
+/* Location cards in mobile */
+.mobile-mega-menu .location-card {
+    height: 60px;
+    margin-bottom: 8px;
+    padding: 0 12px;
+}
