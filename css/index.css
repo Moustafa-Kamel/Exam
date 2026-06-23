@@ -7,7 +7,7 @@
    ========================================================================== */
 :root {
     --body-bg: #FAFAF9;
-    --font-family-base: "Exo 2", "Inter", sans-serif;
+    --font-family-base: "Exo", "Inter", sans-serif;
 
     /* Violet */
     --color-violet-50:  #f5f3ff;
@@ -226,14 +226,13 @@ header {
 .navbar-nav .nav-link.active::after{
     width: 100%;
 }
-
+.nav-toggle-input
 body:has(#hero:target) .hero-link,
 body:has(#our-services:target) .our-services-link,
 body:has(#our-clients:target) .our-clients-link,
 body:has(#faq-section:target) .faq-section-link,
 body:has(#contact-section) .contact-section {
     color:var(--color-violet-600);
-
 }
 
 /* Mega Menu */
@@ -443,8 +442,9 @@ body:has(#contact-section) .contact-section {
     box-shadow: var(--shadow-2xl); max-width: 56rem; margin-inline: auto;
 }
 /* Row 1: Location(2fr) + Property Type(1fr) + Price Range(1fr) */
+
 .form-hero .d-grid:first-child {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4,1fr);
     gap: 1rem;
     margin-bottom: 1rem;
 }
@@ -496,7 +496,7 @@ body:has(#contact-section) .contact-section {
 
 .form-control {
     width: 100%; padding: .75rem 1rem;
-    background-color: var(--color-gray-50);
+    background-color: var(--color-violet-50);
     border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-lg);
     transition: all var(--duration-fast) var(--ease-default);
@@ -508,7 +508,9 @@ body:has(#contact-section) .contact-section {
     background-color: white;
 }
 .form-control::placeholder { color: var(--color-gray-400); }
-.form-control[type="checkbox"] { width: auto; padding: 0; background: none; border: none; box-shadow: none; }
+.form-control[type="checkbox"] {width: 1.25rem; height: 1.25rem; padding: 0; background: none; border: none; box-shadow: none;}
+.form-control #newsletter[type="checkbox"]{width: 1.25rem; height: 1.25rem; padding: 0; background: none; border: none; box-shadow: none;}
+.form-control #newsletter[type="checkbox"]{accent-color: var(--color-violet-600);}
 
 form textarea {
     resize: none; width: 100%; padding: 12px 16px;
@@ -532,7 +534,7 @@ form textarea::placeholder { color: var(--color-gray-400); }
 
 .main-heading span {
     border: 2px solid #ddd6ff;
-    background-image: linear-gradient(to right, #f5f3ff, #faf5ff);
+    /* background-image: linear-gradient(to right, #f5f3ff, #faf5ff); */
     text-transform: uppercase; color: var(--color-violet-700);
     letter-spacing: 0.6px; font-weight: 700; font-size: 12px;
     padding: 8px 20px;
@@ -684,13 +686,26 @@ form textarea::placeholder { color: var(--color-gray-400); }
 .image-info div h4 { font-size: 18px; font-weight: 700; color: var(--color-gray-900); margin-bottom: 0; }
 .image-info div p  { color: var(--color-gray-600); margin-bottom: 0; }
 .image-info div p.lh-base { color: var(--color-gray-500); font-size: 14px; }
-
-.carousel-dot {
+.carousel-indicators {
+    transform: translateY(70px);
+}
+.carousel-indicators [data-bs-target] {
+    box-sizing: content-box;
+    flex: 0 1 auto;
+    padding: 0;
+    margin-right: 3px;
+    margin-left: 3px;
+    text-indent: -999px;
     width: .75rem; height: .75rem; border-radius: var(--radius-full);
     background-color: rgba(255,255,255,.3); border: none; cursor: pointer;
     transition: background-color var(--duration-base); padding: 0;
+    cursor: pointer;
+    background-clip: padding-box;
+    border: 0;
+    opacity: .5;
 }
-.carousel-dot:hover, .carousel-dot.active { background-color: var(--color-white); }
+
+.carousel-dot:hover, .carousel-dot.active, .carousel-indicators button[aria-current="true"] { background-color: var(--color-white); }
 
 .btn-circle-glass {
     width: 3rem; height: 3rem; border-radius: var(--radius-full);
@@ -700,6 +715,7 @@ form textarea::placeholder { color: var(--color-gray-400); }
     transition: background-color var(--duration-base);
 }
 .btn-circle-glass:hover { background-color: rgba(255,255,255,.3); }
+
 
 /* ==========================================================================
    12) FAQ
@@ -759,3 +775,10 @@ footer.bg-gradient-dark-section { background-image: var(--gradient-section-dark)
 .hover-violet { transition: background-color var(--duration-base); }
 .hover-violet:hover { background-color: var(--color-violet-600); }
 
+@font-face {
+    font-family:Inter;
+    src: url(../fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
+body {
+    font-family: Inter, sans-serif;
+}
