@@ -1,384 +1,39 @@
+
+/* ================================================================================================== */
+/* ================================================================================================== */
 /* ==========================================================================
-   EliteHomes — RESPONSIVE CSS
+   EliteHomes — RESPONSIVE CSS (Cleaned)
    ========================================================================== */
 
 /* ==========================================================================
-   NAVBAR TOGGLER STYLES (Mobile/Tablet)
+   MOBILE NAVBAR (Checkbox-driven, CSS-only)
    ========================================================================== */
 
-/* Hide toggler by default on desktop */
-#mobile-menu-button {
-    display: none;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-    z-index: 100;
+/* 0. Toggler wrapper — must be the positioning context for the checkbox
+      and the anchor point for the fixed drawer below it */
+.toggler {
+    position: relative;
 }
-#mobile-menu-button:hover { background-color: var(--color-gray-100); }
-
-/* Icon states */
-#mobile-menu-button #menu-icon  { display: block; font-size: 22px; color: var(--color-slate-800); }
-#mobile-menu-button #close-icon { display: none;  font-size: 20px; color: var(--color-slate-800); }
-#mobile-menu-button.is-open #menu-icon  { display: none; }
-#mobile-menu-button.is-open #close-icon { display: block; }
-
-/* Mobile nav overlay */
-#mobile-nav-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.35);
-    z-index: 40;
+#nav-toggle.nav-toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
     opacity: 0;
-    transition: opacity 0.25s;
+    pointer-events: none;
 }
-#mobile-nav-overlay.active {
-    display: block;
-    opacity: 1;
+
+/* 1. Hide Desktop Nav & Show Toggler on Mobile/Tablet */
+.mobile-menu-label {
+    display: none;
 }
-@media (max-width: 1024px) {
-    #mobile-menu-button #close-icon { display: none; }
-    #mobile-menu-button.is-open #menu-icon  { display: none; }
-    #mobile-menu-button.is-open #close-icon { display: block; }
-}
-#mobile-menu-button #menu-icon  { display: block; }
-#mobile-menu-button #close-icon { display: none; }
-#mobile-menu-button.is-open #menu-icon  { display: none !important; }
-#mobile-menu-button.is-open #close-icon { display: block !important; }
-/* ==========================================================================
-   1024px — TABLET
-   ========================================================================== */
-@media (max-width: 1024px) {
 
-    /* ---------- NAVBAR ---------- */
-    #mobile-menu-button { display: flex; align-items: center; justify-content: center; }
-
-    header .navbar { display: none !important; }
-
-    /* Mobile Nav Drawer */
-    #mobile-nav {
-        position: fixed;
-        top: 80px; left: 0;
-        width: 280px;
-        height: calc(100vh - 80px);
-        background: white;
-        z-index: 45;
-        overflow-y: auto;
-        transform: translateX(-100%);
-        transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-        box-shadow: 4px 0 24px rgba(0,0,0,0.12);
-        padding: 1.5rem 1rem;
-    }
-    #mobile-nav.open { transform: translateX(0); }
-
-    #mobile-nav ul {
-        list-style: none;
-        padding: 0; margin: 0;
-        display: flex; flex-direction: column; gap: 4px;
-    }
-    #mobile-nav ul li a,
-    #mobile-nav ul li button {
-        display: flex; align-items: center; justify-content: space-between;
-        width: 100%; padding: 12px 16px;
-        color: var(--color-gray-700); font-weight: 600; font-size: 15px;
-        text-decoration: none; border: none; background: transparent;
-        border-radius: 10px; cursor: pointer;
-        transition: background 0.2s, color 0.2s;
-    }
-    #mobile-nav ul li a:hover,
-    #mobile-nav ul li button:hover { background: var(--color-violet-50); color: var(--color-violet-600); }
-    #mobile-nav ul li a.active      { background: var(--color-violet-50); color: var(--color-violet-600); }
-
-    /* Properties submenu in mobile */
-    #mobile-properties-toggle i { transition: transform 0.25s; }
-    #mobile-properties-toggle.open i { transform: rotate(180deg); }
-
-    #mobile-submenu {
-        display: none;
-        padding: 8px 0 8px 16px;
-        flex-direction: column; gap: 2px;
-    }
-    #mobile-submenu.open { display: flex; }
-
-    #mobile-submenu a {
-        font-size: 14px; font-weight: 500;
-        color: var(--color-gray-600); padding: 10px 12px;
-        border-radius: 8px; text-decoration: none;
-        display: flex; align-items: center; gap: 10px;
-        transition: background 0.2s, color 0.2s;
-    }
-    #mobile-submenu a:hover { background: var(--color-violet-50); color: var(--color-violet-600); }
-    #mobile-submenu a i { width: 18px; color: var(--color-gray-400); font-size: 13px; }
-
-    /* ---------- GLOBAL SPACING ---------- */
-    .py-80  { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-    .py-96  { padding-top: 4rem;   padding-bottom: 4rem; }
-    .mb-64  { margin-bottom: 2.5rem; }
-    .p-32   { padding: 1.5rem; }
-    .me-32  { margin-right: 16px; }
-
-    /* ---------- HERO ---------- */
-    .hero-section h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-    .hero-section .mx-auto > p { font-size: 16px; margin-bottom: 2rem; }
-
-    .form-hero { padding: 1.25rem; }
-    .form-hero .d-grid:first-child  { grid-template-columns: 1fr ; gap: .75rem; margin-bottom: .75rem; }
-    .form-hero .d-grid:nth-child(2) { grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1rem; }
-
-    .box-hero     { font-size: 1.5rem; }
-    .box-hero-two { font-size: 13px; }
-    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(4, 1fr); gap: 1rem;  margin-bottom: 32px;}
-
-    /* ---------- SECTION HEADINGS ---------- */
-    .text-gradient { font-size: 2.25rem; }
-    .main-p        { font-size: 16px; }
-    .fs-48         { font-size: 2.25rem; }
-
-    /* ---------- FEATURED PROPERTIES ---------- */
-    #featured .d-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-
-    /* ---------- SERVICES ---------- */
-    .tab-button { padding: .75rem 1rem; font-size: 14px; gap: .35rem; }
-    .left-sec-three p  { font-size: 15px; }
-    .info-navs h4      { font-size: 17px; }
-    .mob-services     {display: flex !important; flex-direction: column  !important; }
-    .mob-services .right-sec-three {width: 100% !important;}    
-    .right-sec-three img { height: 20rem; }
-    .grid-col-repeat-2 { grid-template-columns: 1fr; }
-
-    /* ---------- TESTIMONIALS ---------- */
-    .carousal-item { padding: 1.5rem; min-height: auto; }
-    .carousal-card blockquote { font-size: 16px; }
-
-    /* ---------- FAQ ---------- */
-    .faq-toggle { padding: 1.25rem 1.5rem; font-size: 1rem; }
-
-    /* ---------- CONTACT ---------- */
-    .grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .grid-col-3 { grid-template-columns: 1fr; }
-
-    /* contact cards - 2 per row */
-    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); }
-
-    /* Left contact + form stacked */
-    .grid-col-1 { grid-column: span 1; }
-    .grid-col-2 { grid-column: span 1; }
-
-    /* Connect With Us full width */
-    .left-contact-card { width: 100%; }
-
-    /* Form grid inside contact */
-    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
-
-    .form-right { padding: 1.5rem; }
-    .right-contact { padding: 0; }
-
-    /* ---------- FOOTER ---------- */
-    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: 1rem; text-align: center; }
-}
 @media (max-width: 991.98px) {
     header .navbar {
         display: none !important;
     }
-    
-}
-/* ==========================================================================
-   768px and below — SMALL TABLET / LARGE MOBILE
-   ========================================================================== */
-@media (max-width: 1024px) {
 
-    /* ---------- GLOBAL ---------- */
-    .py-80  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-    .py-96  { padding-top: 3rem;   padding-bottom: 3rem; }
-    .mb-64  { margin-bottom: 4rem; }
-    .p-32   { padding: 1.25rem; }
-    /* ---------- navbar--------- */    
-
-    /* ---------- HERO ---------- */
-    .hero-section { padding-top: 10rem !important; padding-bottom: 5rem !important; }
-    .hero-section h1 { font-size: 3rem !important; margin-bottom: 1.5rem !important; }
-    .hero-section .mx-auto > p { font-size: 1.25rem; margin-bottom: 3rem; max-width: 42rem;}
-    .container {padding-inline: 1.5rem; margin-inline: auto; max-width: 48rem;}
-    .form-hero { padding: 1rem; }
-    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .6rem; margin-bottom: .6rem; }
-    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .75rem; }
-    .btn-gradient-primary { padding: .85rem 1.5rem; font-size: 1rem; }
-
-    .box-hero     { font-size: 1.875rem; }
-    .box-hero-two { font-size: 12px; }
-    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
-
-    /* ---------- HEADINGS ---------- */
-    .text-gradient { font-size: 2.25rem; }
-    .fs-48         { font-size: 36px; }
-    .main-p        { font-size: 1.25rem; }
-    h2             { font-size: 2.25rem; }
-
-    /* ---------- FEATURED ---------- */
-    #featured .d-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-    .property-card-img { height: 16rem; }
-    .contact-card .fw-bold { font-size: 22px; }
-
-    /* ---------- SERVICES TABS ---------- */
-    .tab-button { padding: .6rem .75rem; font-size: 13px; }
-    .left-sec-three h3 { font-size: 1.4rem; }
-    .right-sec-three img { height: 24rem; }
-
-    /* ---------- TESTIMONIALS ---------- */
-    .parent-sec-four div.position-relative {padding-inline: 80px; max-width: 1152px; margin-inline: auto;}
-    #our-clients {padding-block:80px ;}
-    .carousal-card blockquote { font-size: 15px; }
-    .image-info img { width: 3rem; height: 3rem; }
-    .image-info div h4 { font-size: 15px; }
-    .carousel-control-prev-custom {display: none;}
-    .carousel-indicators {margin-top: 32px; bottom: 0; position: absolute;}
-    /* ---------- FAQ ---------- */
-    .faq-toggle { padding: 1rem 1.25rem; font-size: .95rem; }
-    .accordion-body { padding: 1rem 1.25rem; }
-
-    /* ---------- CONTACT ---------- */
-    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
-    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
-    .form-right { padding: 1.25rem; }
-
-    /* Connect With Us full width */
-    .left-contact-card { width: 100%; }
-}
-
-/* ==========================================================================
-   480px and below — MOBILE
-   ========================================================================== */
-@media (max-width: 480px) {
-
-    /* ---------- GLOBAL ---------- */
-    .container { padding-inline: 1rem; }
-    .py-80  { padding-top: 2rem; padding-bottom: 2rem; }
-    .py-96  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-    .mb-64  { margin-bottom: 4rem; }
-    .p-32   { padding: 1rem; }
-    .mb-32  { margin-bottom: 1.25rem; }
-    .mt-32  { margin-top: 1.25rem; }
-
-    /* ---------- HEADER ---------- */
-    .logo span { font-size: 20px; }
-    .parent-sec-four div.position-relative {padding-inline: 0 !important;}
-    /* ---------- HERO ---------- */
-    .hero-section { padding-top: 80px; }
-    .hero-section .mx-auto { padding-inline: 0; }
-    .hero-section h1 { font-size: 3rem; line-height: 1.3; margin-bottom: .75rem; }
-    .hero-section .mx-auto > p { font-size: 1.25rem; margin-bottom: 3rem; max-width: 42rem;}
-
-    .form-hero { padding: .875rem; border-radius: .75rem; }
-    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .5rem; }
-    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .5rem; }
-    .form-hero label { font-size: 12px; }
-    .form-control-custom, .select { padding: .6rem .85rem; font-size: 13px; }
-    .btn-gradient-primary { padding: .75rem 1.25rem; font-size: .95rem; gap: .4rem; }
-
-    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-    .box-hero     { font-size: 30px; }
-    .box-hero-two { font-size: 1rem; }
-
-    /* ---------- HEADINGS ---------- */
-    .text-gradient { font-size: 1.5rem; }
-    .fs-48         { font-size: 1.875rem; }
-    .fs-4xl        { font-size: 1.35rem; }
-    .fs-3xl        { font-size: 1.5rem; }
-    .main-p        { font-size: 1.25rem; }
-    h2             { font-size: 1.875rem; }
-    .main-heading span { font-size: 12px; padding: 8px 20px; }
-    .main-heading span::before,
-    .main-heading span::after { width: 64px; }
-
-    /* ---------- FEATURED ---------- */
-    #featured { padding-block: 5rem;}
-    #featured .d-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .property-card-img { height:16rem; }
-    .contact-card { padding: 1rem; }
-    .contact-card .fw-bold { font-size: 28px; }
-    .contact-card .p-small {font-size: 12px !important; }
-    .bullet-inner { font-size: 13px; }
-    .footer-img img { width: 28px; height: 28px; }
-
-    /* ---------- SERVICES ---------- */
-    #our-services {padding-block: 5rem;}
-    nav .nav.nav-tabs { gap: 4px; }
-    .tab-button { padding: .5rem .6rem; font-size: 12px; gap: .25rem; }
-    .tab-button i { font-size: 12px; }
-    .left-sec-three h3 { font-size: 1.875rem; }
-    .left-sec-three p  { font-size: 18px; margin-bottom: 2rem; }
-    .icon-navs { width: 40px; height: 40px; min-width: 40px; font-size: .95rem; }
-    .info-navs h4 { font-size: 20px; }
-    .info-navs p  { font-size: 16px; }
-    .right-sec-three img { height: 384px; }
-    .left-24, .right-24 { font-size: 13px; padding: .75rem 1rem; }
-    .left-24 { left: -0.5rem; bottom: -0.5rem; }
-    .right-24 { right: -0.5rem; bottom: -0.5rem; }
-    .btn-solid { padding: .75rem 1.25rem; font-size: .9rem; }
-
-    /* ---------- TESTIMONIALS ---------- */
-    .carousal-item {width: 100%; padding: 1.25rem;min-height: 350px;}
-    .carousal-card blockquote { font-size: 14px; line-height: 1.55; }
-    .stars i { font-size: 15px; }
-    .image-info img { width: 2.5rem; height: 2.5rem; }
-    .image-info div h4 { font-size: 14px; }
-    .image-info div p  { font-size: 12px; }
-    .btn-circle-glass { width: 2.25rem; height: 2.25rem; font-size: 13px; display: none;}
-
-    /* ---------- FAQ ---------- */
-    
-    .faq-toggle { padding: .875rem 1rem; font-size: .9rem; }
-    .accordion-body { padding: .875rem 1rem; font-size: 14px; }
-    .faq-item { margin-bottom: .75rem !important; }
-
-    /* ---------- CONTACT ---------- */
-    #contact-section {padding-block: 6rem;}
-    #contact-section .d-grid.grid-col-4 { grid-template-columns: 1fr; gap: .75rem; }
-
-    .contact-us-card { padding: 1rem; }
-    .icon-contact { width: 3rem; height: 3rem; }
-    .icon-contact i { font-size: 1rem !important; }
-
-    /* Connect With Us full width */
-    .left-contact-card { width: 100%; }
-    .grid-col-repeat-5 { grid-template-columns: repeat(5, 1fr); }
-
-    /* Contact info + form stacked */
-    .grid-col-3 { grid-template-columns: 1fr; }
-    .grid-col-1, .grid-col-2 { grid-column: span 1; }
-
-    /* Form inside contact */
-    .grid-col-repeat-2 { grid-template-columns: 1fr; }
-    .form-right { padding: 1rem; border-radius: .75rem; }
-    .right-contact { padding: 0; }
-    .right-contact h3 { font-size: 1.2rem; }
-    .form-control { padding: .65rem .85rem; font-size: 13px; }
-    form textarea { padding: .65rem .85rem; font-size: 13px; }
-
-    /* ---------- FOOTER ---------- */
-    footer { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: 1.5rem; }
-    footer .fs-4 { font-size: 24px !important; }
-    footer .social-icon { width: 2.25rem; height: 2.25rem; }
-    .border-top-color { padding-top: .75rem; }
-    footer .fs-14 { font-size: 12px; }
-}
-
-
-
-/* ==========================================================================
-   MOBILE NAVBAR (Clean & Fixed)
-   ========================================================================== */
-
-/* 1. Hide Desktop Nav & Show Toggler on Mobile */
-@media (max-width: 991.98px) {
-    header .navbar {
-        display: none !important;
-    }
-    
     .mobile-menu-label {
         display: flex !important;
         align-items: center;
@@ -387,12 +42,11 @@
         height: 40px;
         background: white;
         border-radius: 8px;
-        /* box-shadow: 0 2px 8px rgba(0,0,0,0.1); */
         cursor: pointer;
         z-index: 1000;
         position: relative;
     }
-    .mobile-menu-label:hover i {color: var(--color-violet-600);}
+    .mobile-menu-label:hover i { color: var(--color-violet-600); }
 }
 
 /* Hide Toggler & Mobile Nav on Desktop */
@@ -416,7 +70,7 @@
     z-index: 998;
     overflow-y: auto;
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    
+
     /* Hidden by default */
     transform: translateY(-20px);
     opacity: 0;
@@ -431,11 +85,22 @@
     visibility: visible;
 }
 
-/* 3. Toggle Icons (Bars <-> X) */
-.mobile-menu-label .menu-icon { display: block; }
+/* 3. Toggle Icons (Bars <-> X) — stacked on top of each other so the
+      label doesn't widen/jump when swapping icons */
+.mobile-menu-label {
+    position: relative;
+}
+.mobile-menu-label .menu-icon,
+.mobile-menu-label .close-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.mobile-menu-label .menu-icon  { display: block; }
 .mobile-menu-label .close-icon { display: none; }
 
-#nav-toggle:checked ~ .mobile-menu-label .menu-icon { display: none; }
+#nav-toggle:checked ~ .mobile-menu-label .menu-icon  { display: none; }
 #nav-toggle:checked ~ .mobile-menu-label .close-icon { display: block; }
 
 /* 4. Mobile Menu List */
@@ -591,4 +256,276 @@
     height: 60px;
     margin-bottom: 8px;
     padding: 0 12px;
+}
+
+/* ==========================================================================
+   GLOBAL SAFETY NET — prevent horizontal scroll/overflow on small screens
+   (the decorative heading lines below were extending past viewport edges
+   and pushing the whole page into horizontal scroll on mobile)
+   ========================================================================== */
+html, body {
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   991.98px — TABLET (unified breakpoint, was 1024px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+
+    /* Decorative lines beside section badges — shorten so they don't
+       run past the container edge on narrower viewports */
+    .main-heading span::before,
+    .special-main-heading span::before { left: -48px; width: 36px; }
+    .main-heading span::after,
+    .special-main-heading span::after { right: -48px; width: 36px; }
+
+    /* ---------- GLOBAL SPACING ---------- */
+    .py-80  { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .py-96  { padding-top: 4rem;   padding-bottom: 4rem; }
+    .mb-64  { margin-bottom: 2.5rem; }
+    .p-32   { padding: 1.5rem; }
+    .me-32  { margin-right: 16px; }
+
+    /* ---------- HERO ---------- */
+    .hero-section h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero-section .mx-auto > p { font-size: 16px; margin-bottom: 2rem; }
+
+    .form-hero { padding: 1.25rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .75rem; margin-bottom: .75rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1rem; }
+
+    .box-hero     { font-size: 1.5rem; }
+    .box-hero-two { font-size: 13px; }
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 32px; }
+
+    /* ---------- SECTION HEADINGS ---------- */
+    .text-gradient { font-size: 2.25rem; }
+    .main-p        { font-size: 16px; }
+    .fs-48         { font-size: 2.25rem; }
+
+    /* ---------- FEATURED PROPERTIES ---------- */
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+    /* ---------- SERVICES ---------- */
+    .tab-button { padding: .75rem 1rem; font-size: 14px; gap: .35rem; }
+    .left-sec-three p  { font-size: 15px; }
+    .info-navs h4      { font-size: 17px; }
+    .mob-services { display: flex !important; flex-direction: column !important; }
+    .mob-services .right-sec-three { width: 100% !important; }
+    .right-sec-three img { height: 20rem; }
+    .grid-col-repeat-2 { grid-template-columns: 1fr; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .carousal-item { padding: 1.5rem; min-height: auto; }
+    .carousal-card blockquote { font-size: 16px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: 1.25rem 1.5rem; font-size: 1rem; }
+
+    /* ---------- CONTACT ---------- */
+    .grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .grid-col-3 { grid-template-columns: 1fr; }
+
+    /* contact cards - 2 per row */
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); }
+
+    /* Left contact + form stacked */
+    .grid-col-1 { grid-column: span 1; }
+    .grid-col-2 { grid-column: span 1; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+
+    /* Form grid inside contact */
+    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
+
+    .form-right { padding: 1.5rem; }
+    .right-contact { padding: 0; }
+
+    /* ---------- FOOTER ---------- */
+    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: 1rem; text-align: center; }
+}
+
+/* ==========================================================================
+   768px and below — SMALL TABLET / LARGE MOBILE
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    /* ---------- GLOBAL ---------- */
+    .py-80  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .py-96  { padding-top: 3rem;   padding-bottom: 3rem; }
+    .mb-64  { margin-bottom: 4rem; }
+    .p-32   { padding: 1.25rem; }
+
+    /* ---------- HERO ---------- */
+    .hero-section { padding-top: 10rem !important; padding-bottom: 5rem !important; }
+    .hero-section h1 { font-size: 3rem !important; margin-bottom: 1.5rem !important; }
+    .hero-section .mx-auto > p { font-size: 1.25rem; margin-bottom: 3rem; max-width: 42rem; }
+    .container { padding-inline: 1.5rem; margin-inline: auto; max-width: 48rem; }
+    .form-hero { padding: 1rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .6rem; margin-bottom: .6rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .75rem; }
+    .btn-gradient-primary { padding: .85rem 1.5rem; font-size: 1rem; }
+
+    .box-hero     { font-size: 1.875rem; }
+    .box-hero-two { font-size: 12px; }
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+
+    /* ---------- HEADINGS ---------- */
+    .text-gradient { font-size: 2.25rem; }
+    .fs-48         { font-size: 36px; }
+    .main-p        { font-size: 1.25rem; }
+    h2             { font-size: 2.25rem; }
+
+    /* ---------- FEATURED ---------- */
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .property-card-img { height: 16rem; }
+    .contact-card .fw-bold { font-size: 22px; }
+
+    /* ---------- SERVICES TABS ---------- */
+    .tab-button { padding: .6rem .75rem; font-size: 13px; }
+    .left-sec-three h3 { font-size: 1.4rem; }
+    .right-sec-three img { height: 24rem; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .parent-sec-four div.position-relative { padding-inline: 80px; max-width: 1152px; margin-inline: auto; }
+    #our-clients { padding-block: 80px; }
+    .carousal-card blockquote { font-size: 15px; }
+    .image-info img { width: 3rem; height: 3rem; }
+    .image-info div h4 { font-size: 15px; }
+    .carousel-control-prev-custom { display: none; }
+    .carousel-indicators { margin-top: 32px; bottom: 0; position: absolute; }
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: 1rem 1.25rem; font-size: .95rem; }
+    .accordion-body { padding: 1rem 1.25rem; }
+
+    /* ---------- CONTACT ---------- */
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+    .grid-col-repeat-2 { grid-template-columns: 1fr 1fr; }
+    .form-right { padding: 1.25rem; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+}
+
+/* ==========================================================================
+   480px and below — MOBILE
+   ========================================================================== */
+@media (max-width: 480px) {
+
+    /* ---------- GLOBAL ---------- */
+    .container { padding-inline: 1rem; }
+    .py-80  { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-96  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .mb-64  { margin-bottom: 4rem; }
+    .p-32   { padding: 1rem; }
+    .mb-32  { margin-bottom: 1.25rem; }
+    .mt-32  { margin-top: 1.25rem; }
+
+    /* ---------- HEADER ---------- */
+    .logo span { font-size: 20px; }
+    .parent-sec-four div.position-relative { padding-inline: 0 !important; }
+
+    /* ---------- HERO ---------- */
+    .hero-section { padding-top: 80px; }
+    .hero-section .mx-auto { padding-inline: 0; }
+    .hero-section h1 { font-size: 3rem; line-height: 1.3; margin-bottom: .75rem; }
+    .hero-section .mx-auto > p { font-size: 1.25rem; margin-bottom: 3rem; max-width: 42rem; }
+
+    .form-hero { padding: .875rem; border-radius: .75rem; }
+    .form-hero .d-grid:first-child  { grid-template-columns: 1fr; gap: .5rem; }
+    .form-hero .d-grid:nth-child(2) { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .form-hero label { font-size: 12px; }
+    .form-control-custom, .select { padding: .6rem .85rem; font-size: 13px; }
+    .btn-gradient-primary { padding: .75rem 1.25rem; font-size: .95rem; gap: .4rem; }
+
+    .hero-section .d-grid.grid-col-4 { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .box-hero     { font-size: 30px; }
+    .box-hero-two { font-size: 1rem; }
+
+    /* ---------- HEADINGS ---------- */
+    .text-gradient { font-size: 1.5rem; }
+    .fs-48         { font-size: 1.875rem; }
+    .fs-4xl        { font-size: 1.35rem; }
+    .fs-3xl        { font-size: 1.5rem; }
+    .main-p        { font-size: 1.25rem; }
+    h2             { font-size: 1.875rem; }
+    .main-heading span { font-size: 12px; padding: 8px 20px; }
+    .main-heading span::before,
+    .special-main-heading span::before { left: -24px; width: 16px; }
+    .main-heading span::after,
+    .special-main-heading span::after { right: -24px; width: 16px; }
+
+    /* ---------- FEATURED ---------- */
+    #featured { padding-block: 5rem; }
+    #featured .d-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .property-card-img { height: 16rem; }
+    .contact-card { padding: 1rem; }
+    .contact-card .fw-bold { font-size: 28px; }
+    .contact-card .p-small { font-size: 12px !important; }
+    .bullet-inner { font-size: 13px; }
+    .footer-img img { width: 28px; height: 28px; }
+
+    /* ---------- SERVICES ---------- */
+    #our-services { padding-block: 5rem; }
+    nav .nav.nav-tabs { gap: 4px; }
+    .tab-button { padding: .5rem .6rem; font-size: 12px; gap: .25rem; }
+    .tab-button i { font-size: 12px; }
+    .left-sec-three h3 { font-size: 1.875rem; }
+    .left-sec-three p  { font-size: 18px; margin-bottom: 2rem; }
+    .icon-navs { width: 40px; height: 40px; min-width: 40px; font-size: .95rem; }
+    .info-navs h4 { font-size: 20px; }
+    .info-navs p  { font-size: 16px; }
+    .right-sec-three img { height: 384px; }
+    .left-24, .right-24 { font-size: 13px; padding: .75rem 1rem; }
+    .left-24 { left: -0.5rem; bottom: -0.5rem; }
+    .right-24 { right: -0.5rem; bottom: -0.5rem; }
+    .btn-solid { padding: .75rem 1.25rem; font-size: .9rem; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .carousal-item { width: 100%; padding: 1.25rem; min-height: 350px; }
+    .carousal-card blockquote { font-size: 14px; line-height: 1.55; }
+    .stars i { font-size: 15px; }
+    .image-info img { width: 2.5rem; height: 2.5rem; }
+    .image-info div h4 { font-size: 14px; }
+    .image-info div p  { font-size: 12px; }
+    .btn-circle-glass { width: 2.25rem; height: 2.25rem; font-size: 13px; display: none; }
+
+    /* ---------- FAQ ---------- */
+    .faq-toggle { padding: .875rem 1rem; font-size: .9rem; }
+    .accordion-body { padding: .875rem 1rem; font-size: 14px; }
+    .faq-item { margin-bottom: .75rem !important; }
+
+    /* ---------- CONTACT ---------- */
+    #contact-section { padding-block: 6rem; }
+    #contact-section .d-grid.grid-col-4 { grid-template-columns: 1fr; gap: .75rem; }
+
+    .contact-us-card { padding: 1rem; }
+    .icon-contact { width: 3rem; height: 3rem; }
+    .icon-contact i { font-size: 1rem !important; }
+
+    /* Connect With Us full width */
+    .left-contact-card { width: 100%; }
+    .grid-col-repeat-5 { grid-template-columns: repeat(5, 1fr); }
+
+    /* Contact info + form stacked */
+    .grid-col-3 { grid-template-columns: 1fr; }
+    .grid-col-1, .grid-col-2 { grid-column: span 1; }
+
+    /* Form inside contact */
+    .grid-col-repeat-2 { grid-template-columns: 1fr; }
+    .form-right { padding: 1rem; border-radius: .75rem; }
+    .right-contact { padding: 0; }
+    .right-contact h3 { font-size: 1.2rem; }
+    .form-control { padding: .65rem .85rem; font-size: 13px; }
+    form textarea { padding: .65rem .85rem; font-size: 13px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    footer .d-flex.flex-md-row { flex-direction: column !important; align-items: center; gap: 1.5rem; }
+    footer .fs-4 { font-size: 24px !important; }
+    footer .social-icon { width: 2.25rem; height: 2.25rem; }
+    .border-top-color { padding-top: .75rem; }
+    footer .fs-14 { font-size: 12px; }
 }
